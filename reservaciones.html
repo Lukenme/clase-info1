@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reservaciones - Hotel Paraíso</title>
+  <style>
+    body{font-family:Arial, sans-serif;margin:0;color:#222}
+    header{background:#2c3e50;color:#fff;padding:20px;text-align:center}
+    nav{background:#34495e;padding:10px;text-align:center}
+    nav a{color:#fff;margin:0 12px;text-decoration:none;font-weight:600}
+    .container{max-width:700px;margin:0 auto;padding:20px}
+    label{display:block;margin-top:10px;font-weight:600}
+    input,select,textarea,button{width:100%;padding:8px;margin-top:6px;box-sizing:border-box}
+    button{background:#2c3e50;color:#fff;border:none;padding:10px;margin-top:12px;cursor:pointer}
+    #msg{display:none;background:#e6ffe6;border:1px solid #7bd17b;padding:10px;margin-top:12px;border-radius:6px}
+  </style>
+</head>
+<body>
+  <header><h1>Reservaciones - Hotel Paraíso</h1></header>
+
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="reservaciones.html">Reservaciones</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+
+  <div class="container">
+    <h2>Formulario de reservación</h2>
+
+    <form id="reservaForm" action="#" method="post" onsubmit="return handleSubmit(event)">
+      <label for="nombre">Nombre completo</label>
+      <input type="text" id="nombre" name="nombre" required>
+
+      <label for="email">Correo electrónico</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="telefono">Teléfono</label>
+      <input type="tel" id="telefono" name="telefono" required>
+
+      <label for="fecha_llegada">Fecha de llegada</label>
+      <input type="date" id="fecha_llegada" name="fecha_llegada" required>
+
+      <label for="fecha_salida">Fecha de salida</label>
+      <input type="date" id="fecha_salida" name="fecha_salida" required>
+
+      <label for="habitacion">Tipo de habitación</label>
+      <select id="habitacion" name="habitacion">
+        <option value="sencilla">Sencilla</option>
+        <option value="doble">Doble</option>
+        <option value="suite">Suite</option>
+      </select>
+
+      <label for="comentarios">Comentarios / Peticiones</label>
+      <textarea id="comentarios" name="comentarios" rows="4"></textarea>
+
+      <button type="submit">Enviar reservación</button>
+    </form>
+
+    <div id="msg"></div>
+  </div>
+
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      const f=document.getElementById('reservaForm');
+      const nombre=f.nombre.value.trim();
+      const fecha=f.fecha_llegada.value;
+      const msg=document.getElementById('msg');
+      msg.style.display='block';
+      msg.textContent=`Gracias ${nombre}. Tu solicitud para el ${fecha} fue recibida (esto es una demo, no se envió a un servidor).`;
+      f.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
